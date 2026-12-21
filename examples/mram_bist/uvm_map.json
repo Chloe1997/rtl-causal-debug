@@ -1,0 +1,10 @@
+{
+  "id_map": {
+    "BIST_FAIL": [
+      "u_mbist.fail"
+    ]
+  },
+  "field_map": {
+    "fail_addr": "bist_fail_addr"
+  }
+}

@@ -1,0 +1,984 @@
+$date
+	Sun Dec 20 23:38:51 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_top $end
+$var wire 2 ! tmc_status [1:0] $end
+$var wire 4 " bist_fail_addr [3:0] $end
+$var wire 1 # bist_fail $end
+$var wire 1 $ bist_done $end
+$var reg 1 % clk $end
+$var reg 4 & reg_addr [3:0] $end
+$var reg 8 ' reg_wdata [7:0] $end
+$var reg 1 ( reg_wr $end
+$var reg 1 ) rst_n $end
+$scope module u_dut $end
+$var wire 1 % clk $end
+$var wire 4 * reg_addr [3:0] $end
+$var wire 8 + reg_wdata [7:0] $end
+$var wire 1 ( reg_wr $end
+$var wire 1 ) rst_n $end
+$var wire 1 , we $end
+$var wire 8 - wdata [7:0] $end
+$var wire 2 . tmc_status [1:0] $end
+$var wire 1 / test_mode $end
+$var wire 8 0 rdata [7:0] $end
+$var wire 8 1 pattern [7:0] $end
+$var wire 1 2 ce $end
+$var wire 1 3 bist_start $end
+$var wire 4 4 bist_fail_addr [3:0] $end
+$var wire 1 # bist_fail $end
+$var wire 1 $ bist_done $end
+$var wire 4 5 addr [3:0] $end
+$scope module u_mbist $end
+$var wire 1 % clk $end
+$var wire 1 ) rst_n $end
+$var wire 1 3 start $end
+$var wire 8 6 pattern [7:0] $end
+$var wire 8 7 mem_rdata [7:0] $end
+$var wire 1 8 last $end
+$var parameter 32 9 AW $end
+$var parameter 32 : DW $end
+$var parameter 3 ; S_DONE $end
+$var parameter 3 < S_IDLE $end
+$var parameter 3 = S_R0 $end
+$var parameter 3 > S_R1 $end
+$var parameter 3 ? S_W0 $end
+$var parameter 3 @ S_W1 $end
+$var reg 8 A cmd_exp [7:0] $end
+$var reg 1 $ done $end
+$var reg 8 B exp_q [7:0] $end
+$var reg 1 # fail $end
+$var reg 4 C fail_addr [3:0] $end
+$var reg 4 D idx [3:0] $end
+$var reg 4 E mem_addr [3:0] $end
+$var reg 1 2 mem_ce $end
+$var reg 8 F mem_wdata [7:0] $end
+$var reg 1 , mem_we $end
+$var reg 4 G rd_addr_q [3:0] $end
+$var reg 1 H rd_pend $end
+$var reg 3 I state [2:0] $end
+$upscope $end
+$scope module u_mram $end
+$var wire 4 J addr [3:0] $end
+$var wire 1 2 ce $end
+$var wire 1 % clk $end
+$var wire 8 K wdata [7:0] $end
+$var wire 1 , we $end
+$var parameter 32 L AW $end
+$var parameter 32 M DW $end
+$var reg 8 N rdata [7:0] $end
+$upscope $end
+$scope module u_tmc $end
+$var wire 1 $ bist_done $end
+$var wire 1 # bist_fail $end
+$var wire 1 3 bist_start $end
+$var wire 1 % clk $end
+$var wire 4 O reg_addr [3:0] $end
+$var wire 8 P reg_wdata [7:0] $end
+$var wire 1 ( reg_wr $end
+$var wire 1 ) rst_n $end
+$var reg 8 Q pattern [7:0] $end
+$var reg 1 R start_q $end
+$var reg 1 / test_mode $end
+$var reg 2 S tmc_status [1:0] $end
+$upscope $end
+$upscope $end
+$scope task wr $end
+$var reg 4 T a [3:0] $end
+$var reg 8 U d [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1000 M
+b100 L
+b11 @
+b1 ?
+b100 >
+b10 =
+b0 <
+b101 ;
+b1000 :
+b100 9
+$end
+#0
+$dumpvars
+bx U
+bx T
+bx S
+xR
+bx Q
+b0 P
+b0 O
+bx N
+bx K
+bx J
+bx I
+xH
+bx G
+bx F
+bx E
+bx D
+bx C
+bx B
+bx A
+x8
+bx 7
+bx 6
+bx 5
+bx 4
+x3
+x2
+bx 1
+bx 0
+x/
+bx .
+bx -
+x,
+b0 +
+b0 *
+0)
+0(
+b0 '
+b0 &
+0%
+x$
+x#
+bx "
+bx !
+$end
+#5000
+03
+0R
+b0 1
+b0 6
+b0 Q
+0/
+b0 !
+b0 .
+b0 S
+0$
+b0 A
+b0 -
+b0 F
+b0 K
+b0 5
+b0 E
+b0 J
+0,
+02
+08
+b0 D
+b0 I
+b0 B
+b0 G
+0H
+b0 "
+b0 4
+b0 C
+0#
+1%
+#10000
+0%
+#15000
+1%
+#20000
+0%
+#22000
+b1 U
+b0 T
+1)
+#25000
+1%
+#30000
+b1 '
+b1 +
+b1 P
+1(
+0%
+#35000
+1/
+1%
+#40000
+b10100101 U
+b1 T
+0(
+0%
+#45000
+1%
+#50000
+b10100101 '
+b10100101 +
+b10100101 P
+b1 &
+b1 *
+b1 O
+1(
+0%
+#55000
+b10100101 1
+b10100101 6
+b10100101 Q
+1%
+#60000
+b1 U
+b10 T
+0(
+0%
+#65000
+1%
+#70000
+b1 '
+b1 +
+b1 P
+b10 &
+b10 *
+b10 O
+1(
+0%
+#75000
+13
+1R
+1%
+#80000
+0(
+0%
+#85000
+03
+0R
+b1 I
+1%
+#90000
+0%
+#95000
+b1 D
+b10100101 -
+b10100101 F
+b10100101 K
+1,
+12
+1%
+#100000
+0%
+#105000
+b10 D
+b1 5
+b1 E
+b1 J
+1,
+12
+1%
+#110000
+0%
+#115000
+b1 G
+b11 D
+b10 5
+b10 E
+b10 J
+1,
+12
+1%
+#120000
+0%
+#125000
+b100 D
+b11 5
+b11 E
+b11 J
+1,
+12
+b10 G
+1%
+#130000
+0%
+#135000
+b11 G
+b101 D
+b100 5
+b100 E
+b100 J
+1,
+12
+1%
+#140000
+0%
+#145000
+b110 D
+b101 5
+b101 E
+b101 J
+1,
+12
+b100 G
+1%
+#150000
+0%
+#155000
+b101 G
+b111 D
+b110 5
+b110 E
+b110 J
+1,
+12
+1%
+#160000
+0%
+#165000
+b1000 D
+b111 5
+b111 E
+b111 J
+1,
+12
+b110 G
+1%
+#170000
+0%
+#175000
+b111 G
+b1001 D
+b1000 5
+b1000 E
+b1000 J
+1,
+12
+1%
+#180000
+0%
+#185000
+b1010 D
+b1001 5
+b1001 E
+b1001 J
+1,
+12
+b1000 G
+1%
+#190000
+0%
+#195000
+b1001 G
+b1011 D
+b1010 5
+b1010 E
+b1010 J
+1,
+12
+1%
+#200000
+0%
+#205000
+b1100 D
+b1011 5
+b1011 E
+b1011 J
+1,
+12
+b1010 G
+1%
+#210000
+0%
+#215000
+b1011 G
+b1101 D
+b1100 5
+b1100 E
+b1100 J
+1,
+12
+1%
+#220000
+0%
+#225000
+b1110 D
+b1101 5
+b1101 E
+b1101 J
+1,
+12
+b1100 G
+1%
+#230000
+0%
+#235000
+b1101 G
+18
+b1111 D
+b1110 5
+b1110 E
+b1110 J
+1,
+12
+1%
+#240000
+0%
+#245000
+b10 I
+08
+b0 D
+b1111 5
+b1111 E
+b1111 J
+1,
+12
+b1110 G
+1%
+#250000
+0%
+#255000
+b1111 G
+b11 I
+b10100101 A
+b0 5
+b0 E
+b0 J
+0,
+12
+1%
+#260000
+0%
+#265000
+b10 I
+b1 D
+b1011010 -
+b1011010 F
+b1011010 K
+1,
+12
+b10100101 B
+b0 G
+1H
+b10100101 0
+b10100101 7
+b10100101 N
+1%
+#270000
+0%
+#275000
+0H
+b11 I
+b1 5
+b1 E
+b1 J
+0,
+12
+1%
+#280000
+0%
+#285000
+b10 I
+b10 D
+1,
+12
+b1 G
+1H
+1%
+#290000
+0%
+#295000
+0H
+b11 I
+b10 5
+b10 E
+b10 J
+0,
+12
+1%
+#300000
+0%
+#305000
+b10 I
+b11 D
+1,
+12
+b10 G
+1H
+1%
+#310000
+0%
+#315000
+0H
+b11 I
+b11 5
+b11 E
+b11 J
+0,
+12
+1%
+#320000
+0%
+#325000
+b10 I
+b100 D
+1,
+12
+b11 G
+1H
+1%
+#330000
+0%
+#335000
+0H
+b11 I
+b100 5
+b100 E
+b100 J
+0,
+12
+1%
+#340000
+0%
+#345000
+b10 I
+b101 D
+1,
+12
+b100 G
+1H
+1%
+#350000
+0%
+#355000
+0H
+b11 I
+b101 5
+b101 E
+b101 J
+0,
+12
+1%
+#360000
+0%
+#365000
+b10 I
+b110 D
+1,
+12
+b101 G
+1H
+1%
+#370000
+0%
+#375000
+0H
+b11 I
+b110 5
+b110 E
+b110 J
+0,
+12
+1%
+#380000
+0%
+#385000
+b10 I
+b111 D
+1,
+12
+b110 G
+1H
+1%
+#390000
+0%
+#395000
+0H
+b11 I
+b111 5
+b111 E
+b111 J
+0,
+12
+1%
+#400000
+0%
+#405000
+b10 I
+b1000 D
+1,
+12
+b111 G
+1H
+1%
+#410000
+0%
+#415000
+0H
+b11 I
+b1000 5
+b1000 E
+b1000 J
+0,
+12
+1%
+#420000
+0%
+#425000
+b10 I
+b1001 D
+1,
+12
+b1000 G
+1H
+1%
+#430000
+0%
+#435000
+0H
+b11 I
+b1001 5
+b1001 E
+b1001 J
+0,
+12
+1%
+#440000
+0%
+#445000
+b10 I
+b1010 D
+1,
+12
+b1001 G
+1H
+1%
+#450000
+0%
+#455000
+0H
+b11 I
+b1010 5
+b1010 E
+b1010 J
+0,
+12
+1%
+#460000
+0%
+#465000
+b10 I
+b1011 D
+1,
+12
+b1010 G
+1H
+1%
+#470000
+0%
+#475000
+0H
+b11 I
+b1011 5
+b1011 E
+b1011 J
+0,
+12
+1%
+#480000
+0%
+#485000
+b10 I
+b1100 D
+1,
+12
+b1011 G
+1H
+1%
+#490000
+0%
+#495000
+0H
+b11 I
+b1100 5
+b1100 E
+b1100 J
+0,
+12
+1%
+#500000
+0%
+#505000
+b10 I
+b1101 D
+1,
+12
+b1100 G
+1H
+1%
+#510000
+0%
+#515000
+0H
+b11 I
+b1101 5
+b1101 E
+b1101 J
+0,
+12
+1%
+#520000
+0%
+#525000
+b10 I
+b1110 D
+1,
+12
+b1101 G
+1H
+1%
+#530000
+0%
+#535000
+0H
+b11 I
+b1110 5
+b1110 E
+b1110 J
+0,
+12
+1%
+#540000
+0%
+#545000
+b10 I
+18
+b1111 D
+1,
+12
+b1110 G
+1H
+1%
+#550000
+0%
+#555000
+0H
+b11 I
+b1111 5
+b1111 E
+b1111 J
+0,
+12
+1%
+#560000
+0%
+#565000
+b100 I
+08
+b0 D
+1,
+12
+b1111 G
+1H
+1%
+#570000
+0%
+#575000
+0H
+b1 D
+b0 5
+b0 E
+b0 J
+0,
+12
+1%
+#580000
+0%
+#585000
+b10 D
+b1 5
+b1 E
+b1 J
+12
+b0 G
+1H
+b1011010 0
+b1011010 7
+b1011010 N
+1%
+#590000
+0%
+#595000
+1#
+b1 G
+b11 D
+b10 5
+b10 E
+b10 J
+12
+1%
+#600000
+0%
+#605000
+b100 D
+b11 5
+b11 E
+b11 J
+12
+b10 G
+1%
+#610000
+0%
+#615000
+b11 G
+b101 D
+b100 5
+b100 E
+b100 J
+12
+1%
+#620000
+0%
+#625000
+b110 D
+b101 5
+b101 E
+b101 J
+12
+b100 G
+1%
+#630000
+0%
+#635000
+b101 G
+b111 D
+b110 5
+b110 E
+b110 J
+12
+1%
+#640000
+0%
+#645000
+b1000 D
+b111 5
+b111 E
+b111 J
+12
+b110 G
+1%
+#650000
+0%
+#655000
+b111 G
+b1001 D
+b1000 5
+b1000 E
+b1000 J
+12
+1%
+#660000
+0%
+#665000
+b1010 D
+b1001 5
+b1001 E
+b1001 J
+12
+b1000 G
+1%
+#670000
+0%
+#675000
+b1001 G
+b1011 D
+b1010 5
+b1010 E
+b1010 J
+12
+1%
+#680000
+0%
+#685000
+b1100 D
+b1011 5
+b1011 E
+b1011 J
+12
+b1010 G
+1%
+#690000
+0%
+#695000
+b1011 G
+b1101 D
+b1100 5
+b1100 E
+b1100 J
+12
+1%
+#700000
+0%
+#705000
+b1110 D
+b1101 5
+b1101 E
+b1101 J
+12
+b1100 G
+1%
+#710000
+0%
+#715000
+b1101 G
+18
+b1111 D
+b1110 5
+b1110 E
+b1110 J
+12
+1%
+#720000
+0%
+#725000
+b101 I
+b1111 5
+b1111 E
+b1111 J
+12
+b1110 G
+1%
+#730000
+0%
+#735000
+b1111 G
+b0 I
+1$
+02
+1%
+#740000
+0%
+#745000
+b11 !
+b11 .
+b11 S
+0H
+1%
+#750000
+0%
+#755000
+1%
+#760000
+0%
+#765000
+1%
+#770000
+0%
+#775000
+1%
+#780000
+0%
+#785000
+1%
+#790000
+0%
+#795000
+1%
+#796000

@@ -1,0 +1,68 @@
+{
+  "error_ref": {
+    "uvm_id": "BIST_FAIL",
+    "idx": 0,
+    "time": 746000,
+    "message": "March test reported fail: bist_fail=1 fail_addr=0x0"
+  },
+  "root_cause": {
+    "summary": "R1 phase (read ~pattern) loads cmd_exp with pattern instead of ~pattern; the first R1 read of address 0 returns the correct ~pattern (0x5a) and is flagged as a mismatch.",
+    "category": "rtl_fsm",
+    "confidence": 0.9,
+    "location": "rtl/mbist.v:50",
+    "mechanism": "S_R1: cmd_exp <= pattern -> exp_q (1 cycle) -> fail compare vs mem_rdata=~pattern -> fail=1 @595000 -> tmc_status=2'b11"
+  },
+  "evidence": [
+    {
+      "signal": "u_mram.rdata",
+      "time": 594999,
+      "value": "0x5a",
+      "expected": "0x5a",
+      "meaning": "memory returns ~pattern written in W1 (last write @275000) - memory path is correct"
+    },
+    {
+      "signal": "u_mbist.exp_q",
+      "time": 594999,
+      "value": "0xa5",
+      "expected": "0x5a",
+      "meaning": "expected data still equals pattern during R1"
+    },
+    {
+      "signal": "u_mbist.state",
+      "time": 574999,
+      "value": "0x4",
+      "meaning": "S_R1 at the edge that re-captured cmd_exp (hold: same value re-assigned)"
+    }
+  ],
+  "fix_actions": [
+    {
+      "file": "rtl/mbist.v",
+      "line_range": "50",
+      "change_type": "modify",
+      "description": "R1 must expect the inverted pattern written during W1",
+      "before": "cmd_exp <= pattern;",
+      "after": "cmd_exp <= ~pattern;",
+      "side_effects": "only cmd_exp/exp_q in R1; R0 (line 40) unchanged"
+    }
+  ],
+  "verification": {
+    "rerun": "make sim TEST=mbist_march",
+    "expect": "no BIST_FAIL / STATUS_MISMATCH, tmc_status=2'b01",
+    "signals_to_watch": [
+      "u_mbist.exp_q",
+      "u_mram.rdata",
+      "u_mbist.fail"
+    ],
+    "regressions": [
+      "pattern=0x00",
+      "pattern=0xFF",
+      "pattern=0x55"
+    ]
+  },
+  "alternatives": [
+    {
+      "hypothesis": "memory write/read address misalignment",
+      "rejected_because": "last write to addr 0 was 0x5a in S_W1 and read returns 0x5a"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+VCD info: dumpfile sim.vcd opened for output.
+UVM_INFO tb_top.sv(20) @ 22000: uvm_test_top.env.agent.drv [DRV] reset released
+UVM_ERROR tb_top.sv(27) @ 746000: uvm_test_top.env.scb [BIST_FAIL] March test reported fail: bist_fail=1 fail_addr=0x0 tmc_status=11
+UVM_ERROR tb_top.sv(29) @ 746000: uvm_test_top.env.scb [STATUS_MISMATCH] tmc_status exp=2'b01 act=2'b11
+UVM_INFO tb_top.sv(31) @ 796000: reporter [UVM/REPORT/SERVER] --- UVM Report Summary ---
+tb/tb_top.v:23: $finish called at 796000 (1ps)

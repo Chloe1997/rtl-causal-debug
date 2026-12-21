@@ -1,0 +1,6 @@
+.rcd_cache/
+.rcd_session.json
+fix_reports/
+__pycache__/
+*.egg-info/
+*.vvp
